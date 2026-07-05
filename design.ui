@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>425</width>
+    <height>344</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Общие настройки для всего окна */
+QWidget {
+    background-color: #f4f6f9;
+    font-family: &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif;
+    font-size: 14px;
+    color: #333333;
+}
+
+/* Стилизация текстовых меток */
+QLabel {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+/* Крупный стиль для главного вопроса (Сделай ему objectName: label_question) */
+QLabel#label_question {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+    qproperty-alignment: 'AlignCenter';
+    margin: 10px 0px;
+}
+
+/* Стиль для таймера (Сделай ему objectName: label_timer) */
+QLabel#label_timer {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e74c3c; /* Красный цвет для привлечения внимания к времени */
+}
+
+/* Поля ввода и спинбоксы */
+QLineEdit, QSpinBox {
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: #1e293b;
+    selection-background-color: #3b82f6;
+}
+
+QLineEdit:focus, QSpinBox:focus {
+    border: 2px solid #3b82f6; /* Подсветка активного поля мягким синим */
+    background-color: #f8fafc;
+}
+
+/* Специфический вид для стрелочек QSpinBox, чтобы они выглядели аккуратно */
+QSpinBox::up-button, QSpinBox::down-button {
+    width: 20px;
+    border-left: 1px solid #cbd5e1;
+    background: #f1f5f9;
+}
+QSpinBox::up-button:hover, QSpinBox::down-button:hover {
+    background: #e2e8f0;
+}
+
+/* Все стандартные кнопки */
+QPushButton {
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+/* Эффект наведения мыши на кнопку (Hover) */
+QPushButton:hover {
+    background-color: #2563eb;
+}
+
+/* Эффект нажатия на кнопку (Pressed) */
+QPushButton:pressed {
+    background-color: #1d4ed8;
+}
+
+/* Особая кнопка для проверки ответа / старта (Сделай ей objectName: btn_action) */
+QPushButton#btn_action {
+    background-color: #10b981; /* Изумрудно-зеленый цвет */
+    font-size: 15px;
+    text-transform: uppercase;
+}
+
+QPushButton#btn_action:hover {
+    background-color: #059669;
+}
+
+QPushButton#btn_action:pressed {
+    background-color: #047857;
+}
+
+/* Рамка для зоны визуализации Pillow (QLabel, где рисуются яблоки/матрицы) */
+QLabel#label_image {
+    background-color: #ffffff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 10px;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_2">
+   <item>
+    <widget class="QLabel" name="title">
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>45</height>
+      </size>
+     </property>
+     <property name="text">
+      <string>Тренажёр таблицы умножения</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+     <property name="wordWrap">
+      <bool>false</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QLabel" name="min">
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>50</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>минимум:</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+       <property name="wordWrap">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSpinBox" name="min_val">
+       <property name="frame">
+        <bool>true</bool>
+       </property>
+       <property name="buttonSymbols">
+        <enum>QAbstractSpinBox::NoButtons</enum>
+       </property>
+       <property name="specialValueText">
+        <string/>
+       </property>
+       <property name="keyboardTracking">
+        <bool>true</bool>
+       </property>
+       <property name="suffix">
+        <string/>
+       </property>
+       <property name="prefix">
+        <string/>
+       </property>
+       <property name="minimum">
+        <number>2</number>
+       </property>
+       <property name="maximum">
+        <number>999999999</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="max">
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>50</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>максимум:</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+       <property name="wordWrap">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSpinBox" name="max_val">
+       <property name="frame">
+        <bool>true</bool>
+       </property>
+       <property name="buttonSymbols">
+        <enum>QAbstractSpinBox::NoButtons</enum>
+       </property>
+       <property name="minimum">
+        <number>2</number>
+       </property>
+       <property name="maximum">
+        <number>999999999</number>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="statictick">
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>45</height>
+      </size>
+     </property>
+     <property name="text">
+      <string>Статистика: </string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <item>
+      <widget class="QLabel" name="correct">
+       <property name="text">
+        <string>Правильно: 0</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="all">
+       <property name="text">
+        <string>Всего: 0</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <item>
+      <widget class="QLabel" name="timer">
+       <property name="text">
+        <string>Осталось времени: </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="playground">
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="question">
+       <property name="text">
+        <string>Сколько будет: ?? х ?? ?</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="answer">
+       <property name="text">
+        <string>Ваш ответ: </string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="send">
+       <property name="text">
+        <string>Проверить ответ</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QPushButton" name="Start">
+     <property name="text">
+      <string>Начать тренировку</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

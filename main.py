@@ -1,19 +1,23 @@
 import sys
 import json
-import PyQt
-from PyQt6.QtWidgets import QApplication, QMainWindow, QWidget
+
+from design import Ui_Form
+
+from PyQt6.QtWidgets import QApplication, QWidget
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QPixmap, QImage
 from PIL import Image
 
 
-class MainWindow(QMainWindow):
+class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
-        pass
+        self._setup_ui()
 
     def _setup_ui(self):
-        pass
+        self.ui = Ui_Form()
+        self.ui.setupUi(self)
+
 
     def _bind_signals(self):
         pass
@@ -29,8 +33,12 @@ class MainWindow(QMainWindow):
 
 
 def main():
-    pass
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    window.show()
+    sys.exit(app.exec())
 
 
 if __name__ == "__main__":
     main()
+

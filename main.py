@@ -14,6 +14,7 @@ class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
         self._setup_ui()
+        self._bind_signals()
 
     def _setup_ui(self):
         self.ui = Ui_Form()
@@ -21,7 +22,7 @@ class MainWindow(QWidget):
 
 
     def _bind_signals(self):
-        pass
+        self.ui.Start.clicked.connect(self._logic_start_button)
 
     def _data_layer(self):
         pass
@@ -42,6 +43,12 @@ class MainWindow(QWidget):
 
         self.ui.question.setText(f'{number_one} x {number_two} = ?')
         self.ui.answer.setText('')
+
+    def _logic_start_button(self):
+        self.correct = 0
+        self.all = 0
+        self.generate_equal()
+        self.ui.answer.setEnabled(True)
 
 
 def main():

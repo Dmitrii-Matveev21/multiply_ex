@@ -1,5 +1,6 @@
 import sys
 import json
+import random
 
 from design import Ui_Form
 
@@ -30,6 +31,17 @@ class MainWindow(QWidget):
 
     def closeEvent(self, event):
         pass
+
+    def generate_equal(self):
+        min_v = self.ui.min_val.value()
+        max_v = self.ui.max_val.value()
+
+        number_one = random.randint(min_v, max_v)
+        number_two = random.randint(min_v, max_v)
+        self.correct_answer = number_one * number_two
+
+        self.ui.question.setText(f'{number_one} x {number_two} = ?')
+        self.ui.answer.setText('')
 
 
 def main():

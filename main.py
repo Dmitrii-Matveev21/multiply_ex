@@ -23,6 +23,7 @@ class MainWindow(QWidget):
 
     def _bind_signals(self):
         self.ui.Start.clicked.connect(self._logic_start_button)
+        self.ui.send.clicked.connect(self._logic_check_button)
 
     def _data_layer(self):
         pass
@@ -49,6 +50,20 @@ class MainWindow(QWidget):
         self.all = 0
         self.generate_equal()
         self.ui.answer.setEnabled(True)
+
+    def _logic_check_button(self):
+        user_input = self.ui.answer.text().strip()
+        if user_input.isdigit():
+            user_answer = int(user_input)
+            self.all += 1
+            self.ui.all.setText(f'Всего: {self.all}')
+            if user_answer == self.correct_answer:
+                self.correct += 1
+                self.ui.correct.setText(f'Правильно: {self.correct}')
+            self.generate_equal()
+        else:
+            return
+
 
 
 def main():

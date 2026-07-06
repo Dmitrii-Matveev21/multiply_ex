@@ -5,7 +5,7 @@ import random
 from design import Ui_Form
 
 from PyQt6.QtWidgets import QApplication, QWidget
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import QTimer
 from PyQt6.QtGui import QPixmap, QImage
 from PIL import Image
 
@@ -14,22 +14,31 @@ class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
         self._setup_ui()
+        self.timer = QTimer(self)
         self._bind_signals()
+        self.correct_answer = None
 
     def _setup_ui(self):
         self.ui = Ui_Form()
         self.ui.setupUi(self)
-
+        self.ui.answer.setText('')
+        self.ui.answer.setPlaceholderText("Введите ответ...")
 
     def _bind_signals(self):
         self.ui.Start.clicked.connect(self._logic_start_button)
         self.ui.send.clicked.connect(self._logic_check_button)
+        self.timer.timeout.connect(self._logic)
 
     def _data_layer(self):
         pass
 
     def _logic(self):
-        pass
+        self.time_left -= 1
+        self.ui.timer.setText(f"Время: {self.time_left}")
+        if self.time_left <= 0:
+            self.timer.stop()
+            self.ui.answer.setEnabled(False)
+            self.ui.question.setText("Время вышло!")
 
     def closeEvent(self, event):
         pass
@@ -50,6 +59,10 @@ class MainWindow(QWidget):
         self.all = 0
         self.generate_equal()
         self.ui.answer.setEnabled(True)
+        self.time_left = 61
+        self.ui.timer.setText(f"Время: {self.time_left}")
+        self.timer.start(1000)
+        self._logic()
 
     def _logic_check_button(self):
         user_input = self.ui.answer.text().strip()
@@ -61,9 +74,9 @@ class MainWindow(QWidget):
                 self.correct += 1
                 self.ui.correct.setText(f'Правильно: {self.correct}')
             self.generate_equal()
+            self._logic()
         else:
             return
-
 
 
 def main():

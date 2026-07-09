@@ -247,6 +247,13 @@ QLabel#label_image {
        </property>
       </widget>
      </item>
+     <item>
+      <widget class="QLabel" name="record">
+       <property name="text">
+        <string>Рекорд: 0</string>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
    <item>

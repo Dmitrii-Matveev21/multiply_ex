@@ -31,6 +31,8 @@ class MainWindow(QWidget):
         self.ui.Start.clicked.connect(self._logic_start_button)
         self.ui.send.clicked.connect(self._logic_check_button)
         self.timer.timeout.connect(self._logic)
+        self.ui.send.setShortcut("Return")
+        self.ui.Start.setShortcut("Space")
 
     def _data_layer(self):
         os.makedirs(os.path.join(os.path.dirname(__file__), 'data'), exist_ok=True)

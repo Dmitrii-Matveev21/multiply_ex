@@ -1,10 +1,12 @@
+import os
 import sys
 import json
 import random
+import base64
 
 from design import Ui_Form
 
-from PyQt6.QtWidgets import QApplication, QWidget
+from PyQt6.QtWidgets import QApplication, QWidget, QMessageBox
 from PyQt6.QtCore import QTimer
 from PyQt6.QtGui import QPixmap, QImage
 from PIL import Image
@@ -14,6 +16,7 @@ class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
         self._setup_ui()
+        self._data_layer()
         self.timer = QTimer(self)
         self._bind_signals()
         self.correct_answer = None
@@ -30,7 +33,22 @@ class MainWindow(QWidget):
         self.timer.timeout.connect(self._logic)
 
     def _data_layer(self):
-        pass
+        os.makedirs(os.path.join(os.path.dirname(__file__), 'data'), exist_ok=True)
+        try:
+            with open(os.path.join(os.path.dirname(__file__), 'data', 'record.json'), 'rb') as data:
+                encrypted_bytes = data.read()
+                decrypted_bytes = base64.b64decode(encrypted_bytes)
+                json_string = decrypted_bytes.decode('utf-8')
+                try:
+                    self.high_score = json.loads(json_string)['high_score']
+                    self.ui.record.setText(f'Рекорд: {self.high_score}')
+                except KeyError:
+                    self.high_score = 0
+        except FileNotFoundError:
+            with open(os.path.join(os.path.dirname(__file__), 'data', 'record.json'), 'wb') as data:
+                data_is = json.dumps({'high_score': 0}).encode('utf-8')
+                data.write(base64.b64encode(data_is))
+                self.high_score = 0
 
     def _logic(self):
         self.time_left -= 1
@@ -41,7 +59,13 @@ class MainWindow(QWidget):
             self.ui.question.setText("Время вышло!")
 
     def closeEvent(self, event):
-        pass
+        self.reply = QMessageBox.question(self, 'EXIT', 'Are you sure?',
+                                          (QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No))
+        if self.reply == QMessageBox.StandardButton.Yes:
+            self._save_record()
+            event.accept()
+        else:
+            event.ignore()
 
     def generate_equal(self):
         min_v = self.ui.min_val.value()
@@ -75,16 +99,23 @@ class MainWindow(QWidget):
             if user_answer == self.correct_answer:
                 self.correct += 1
                 self.ui.correct.setText(f'Правильно: {self.correct}')
-                self.record += 1
-                record = ''.join([rec for rec in self.ui.record.text() if rec.isdigit()])
-                if self.record >= int(record):
-                    self.ui.record.setText(f'Рекорд: {self.record}')
-                else:
-                    self.record = 0
+                if self.correct > self.high_score:
+                    self.high_score = self.correct
+                    self.ui.record.setText(f'Рекорд: {self.high_score}')
 
             self.generate_equal()
         else:
             return
+
+    def _save_record(self):
+        file_path = os.path.join(os.path.dirname(__file__), 'data', 'record.json')
+        print(self.high_score)
+        try:
+            with open(file_path, 'wb') as data:
+                data_is = json.dumps({'high_score': self.high_score}).encode('utf-8')
+                data.write(base64.b64encode(data_is))
+        except Exception as e:
+            QMessageBox.critical(self, 'Ошибка', f'Не удалось сохранить рекорд на диск!\nОшибка: {e}')
 
 
 def main():

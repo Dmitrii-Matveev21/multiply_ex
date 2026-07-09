@@ -57,12 +57,14 @@ class MainWindow(QWidget):
     def _logic_start_button(self):
         self.correct = 0
         self.all = 0
+        self.ui.all.setText(f'Всего: {self.all}')
+        self.ui.correct.setText(f'Правильно: {self.correct}')
+        self.record = 0
         self.generate_equal()
         self.ui.answer.setEnabled(True)
-        self.time_left = 61
+        self.time_left = 60
         self.ui.timer.setText(f"Время: {self.time_left}")
         self.timer.start(1000)
-        self._logic()
 
     def _logic_check_button(self):
         user_input = self.ui.answer.text().strip()
@@ -73,8 +75,14 @@ class MainWindow(QWidget):
             if user_answer == self.correct_answer:
                 self.correct += 1
                 self.ui.correct.setText(f'Правильно: {self.correct}')
+                self.record += 1
+                record = ''.join([rec for rec in self.ui.record.text() if rec.isdigit()])
+                if self.record >= int(record):
+                    self.ui.record.setText(f'Рекорд: {self.record}')
+                else:
+                    self.record = 0
+
             self.generate_equal()
-            self._logic()
         else:
             return
 
